@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Publie Smart sur https://www.smart.scoremind.fr : copie le contenu de site/ dans /srv/brillant sur
-# le serveur, où Caddy (projet analyse-solfege) le sert tel quel.
+# Publie Smart sur https://www.smart.scoremind.fr : teste, construit dist/, puis le copie dans
+# /srv/brillant sur le serveur, où Caddy (projet analyse-solfege) le sert tel quel.
 #   bash scripts/deploy.sh
 # Prérequis : l'alias SSH « vps-solfege » dans ~/.ssh/config.
 #
@@ -11,9 +11,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 HOTE="${HOTE:-vps-solfege}"
-SOURCE="${SOURCE:-site}"   # à remplacer par le dossier construit (dist/) quand l'application existera
+SOURCE=dist
 CIBLE=/srv/brillant
 URL=https://www.smart.scoremind.fr
+
+npm test
+npm run build
 
 tar -C "$SOURCE" -cf - . | ssh "$HOTE" "set -e
   rm -rf $CIBLE.nouveau && mkdir -p $CIBLE $CIBLE.nouveau
