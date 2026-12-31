@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { THEMES } from './index';
 import { entries } from '../lib/quiz';
 import { normalize } from '../lib/voiceMatch';
+import { NIVEAUX } from '../types';
 
 describe('banque de questions', () => {
   const toutes = entries(THEMES);
@@ -10,8 +11,14 @@ describe('banque de questions', () => {
     expect(THEMES.map((t) => t.name)).toEqual(['Art', 'Droit', 'Histoire / Géo', 'Sciences', 'Théologie', 'Nutrition']);
   });
 
-  it('a au moins 14 questions par sous-thème', () => {
-    for (const t of THEMES) for (const s of t.subthemes) expect(s.questions.length, s.name).toBeGreaterThanOrEqual(14);
+  it('range chaque question à un niveau de 1 à 5', () => {
+    for (const { question } of toutes) expect(NIVEAUX, question.q).toContain(question.d);
+  });
+
+  it('a au moins 20 questions par niveau dans chaque sous-thème', () => {
+    for (const t of THEMES)
+      for (const s of t.subthemes)
+        for (const n of NIVEAUX) expect(s.questions.filter((q) => q.d === n).length, `${s.name}, niveau ${n}`).toBeGreaterThanOrEqual(20);
   });
 
   it('a des identifiants de thème, de sous-thème et de question uniques', () => {

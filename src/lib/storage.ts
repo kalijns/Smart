@@ -1,5 +1,7 @@
 /** Progression et réglages, gardés dans le navigateur (localStorage) : aucun compte, aucun serveur. */
 
+import type { ChoixNiveau } from '../types';
+
 export interface QuestionStat {
   ok: number;
   ko: number;
@@ -11,6 +13,8 @@ export type Stats = Record<string, QuestionStat>;
 
 export interface Settings {
   roundSize: number;
+  /** Niveau des parties : 1 à 5, ou une montée progressive. */
+  level: ChoixNiveau;
   voice: boolean;
   /** Nom de la voix de synthèse choisie ('' : la meilleure voix française trouvée). */
   voiceName: string;
@@ -19,7 +23,7 @@ export interface Settings {
   listen: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = { roundSize: 10, voice: false, voiceName: '', rate: 1, listen: true };
+export const DEFAULT_SETTINGS: Settings = { roundSize: 10, level: 'progressif', voice: false, voiceName: '', rate: 1, listen: true };
 
 const CLE_STATS = 'smart.stats.v1';
 const CLE_REGLAGES = 'smart.settings.v1';

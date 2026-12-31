@@ -17,6 +17,8 @@ export interface RoundConfig {
   title: string;
   color: string;
   pool: Entry[];
+  /** Pour « Mes erreurs » : tous niveaux confondus, quel que soit le niveau choisi. */
+  tousNiveaux?: boolean;
 }
 
 type Screen =
@@ -47,12 +49,12 @@ export function App() {
 
   const start = useCallback(
     (config: RoundConfig) => {
-      const items = buildRound(config.pool, settings.roundSize, stats);
+      const items = buildRound(config.pool, settings.roundSize, stats, config.tousNiveaux ? 'tous' : settings.level);
       if (items.length === 0) return;
       if (settings.voice) unlockSpeech();
       setScreen({ name: 'quiz', config, items, key: Date.now() });
     },
-    [settings.roundSize, settings.voice, stats],
+    [settings.roundSize, settings.level, settings.voice, stats],
   );
 
   const onAnswer = useCallback((id: string, ok: boolean) => setStats((s) => record(s, id, ok)), []);
@@ -70,6 +72,7 @@ export function App() {
           stats={stats}
           settings={settings}
           mistakes={erreurs}
+          setSettings={setSettings}
           onOpenTheme={(themeId) => setScreen({ name: 'theme', themeId })}
           onStart={start}
           onToggleVoice={() => {
@@ -84,7 +87,8 @@ export function App() {
           theme={THEMES.find((t) => t.id === screen.themeId)!}
           all={TOUTES}
           stats={stats}
-          roundSize={settings.roundSize}
+          settings={settings}
+          setSettings={setSettings}
           onBack={home}
           onStart={start}
         />

@@ -1089,3 +1089,53 @@ h2 {
     transition: none !important;
   }
 }
+
+/* ---------------------------------------------------------------- niveaux */
+
+.level-picker {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 0 18px;
+}
+
+.level-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.segmented.level button {
+  padding: 9px 6px;
+}
+
+.segmented.level button:first-child {
+  flex: 2.4;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.level-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.level-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.level-dots i.on {
+  background: var(--c);
+}
+
+.segmented.level button.on {
+  background: var(--c);
+}

@@ -4,7 +4,7 @@ import type { Settings } from '../lib/storage';
 import { cancelSpeech, listen, MicDeniedError, speak, sttSupported, ttsSupported, type Ecoute } from '../lib/voice';
 import { LETTERS, matchAnswer } from '../lib/voiceMatch';
 import type { QuizItem } from '../types';
-import { accent, Icon } from './common';
+import { accent, Icon, LevelDots } from './common';
 
 export interface Answer {
   item: QuizItem;
@@ -197,11 +197,14 @@ export function Quiz({ items, title, color, settings, setSettings, onAnswer, onF
       </header>
 
       <section className="question-card" key={item.id}>
-        {info && (
-          <div className="tag">
-            <span aria-hidden="true">{info.theme.icon}</span> {info.name}
-          </div>
-        )}
+        <div className="question-meta">
+          {info && (
+            <div className="tag">
+              <span aria-hidden="true">{info.theme.icon}</span> {info.name}
+            </div>
+          )}
+          <LevelDots d={item.d} />
+        </div>
         <h2 className="question" aria-live="polite">
           {item.q}
         </h2>

@@ -1,20 +1,22 @@
 import { useState } from 'react';
 import { mastery, type Entry } from '../lib/quiz';
-import type { Stats } from '../lib/storage';
+import type { Settings, Stats } from '../lib/storage';
 import type { Theme } from '../types';
 import type { RoundConfig } from '../App';
-import { accent, Icon, Progress } from './common';
+import { accent, Icon, LevelPicker, Progress } from './common';
 
 interface Props {
   theme: Theme;
   all: Entry[];
   stats: Stats;
-  roundSize: number;
+  settings: Settings;
+  setSettings: (patch: Partial<Settings>) => void;
   onBack: () => void;
   onStart: (config: RoundConfig) => void;
 }
 
-export function ThemeView({ theme, all, stats, roundSize, onBack, onStart }: Props) {
+export function ThemeView({ theme, all, stats, settings, setSettings, onBack, onStart }: Props) {
+  const roundSize = settings.roundSize;
   const [choisis, setChoisis] = useState<Set<string>>(() => new Set(theme.subthemes.map((s) => s.id)));
   const tous = choisis.size === theme.subthemes.length;
 
@@ -44,6 +46,8 @@ export function ThemeView({ theme, all, stats, roundSize, onBack, onStart }: Pro
           <p className="muted">Choisissez un ou plusieurs sous-thèmes.</p>
         </div>
       </section>
+
+      <LevelPicker value={settings.level} onChange={(level) => setSettings({ level })} />
 
       <div className="sub-toolbar">
         <button className="link" onClick={() => setChoisis(tous ? new Set() : new Set(theme.subthemes.map((s) => s.id)))}>

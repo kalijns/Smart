@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { NIVEAUX, NOMS_NIVEAUX, type ChoixNiveau, type Niveau } from '../types';
 
 /** Couleur d'accent transmise au CSS par la variable --c. */
 export const accent = (color: string): CSSProperties => ({ '--c': color }) as CSSProperties;
@@ -55,5 +56,47 @@ export function Icon({ name, size = 20 }: { name: keyof typeof chemins; size?: n
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {chemins[name]}
     </svg>
+  );
+}
+
+const OPTIONS_NIVEAU: { value: ChoixNiveau; label: string; title: string }[] = [
+  { value: 'progressif', label: 'Progressif', title: 'De facile à expert au fil de la partie' },
+  ...NIVEAUX.map((n) => ({ value: n, label: String(n), title: `Niveau ${n} : ${NOMS_NIVEAUX[n]}` })),
+];
+
+/** Choix du niveau des parties : progressif, ou un niveau précis de 1 à 5. */
+export function LevelPicker({ value, onChange }: { value: ChoixNiveau; onChange: (v: ChoixNiveau) => void }) {
+  return (
+    <div className="level-picker">
+      <div className="level-head">
+        <span className="field-label">Niveau</span>
+        <span className="muted small">{value === 'progressif' ? 'De facile à expert au fil de la partie' : NOMS_NIVEAUX[value]}</span>
+      </div>
+      <div className="segmented level" role="radiogroup" aria-label="Niveau de difficulté">
+        {OPTIONS_NIVEAU.map((o) => (
+          <button
+            key={o.value}
+            role="radio"
+            aria-checked={value === o.value}
+            title={o.title}
+            className={value === o.value ? 'on' : ''}
+            onClick={() => onChange(o.value)}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Niveau d'une question, en cinq points. */
+export function LevelDots({ d }: { d: Niveau }) {
+  return (
+    <span className="level-dots" title={`Niveau ${d} : ${NOMS_NIVEAUX[d]}`} aria-label={`Niveau ${d} sur 5, ${NOMS_NIVEAUX[d]}`}>
+      {NIVEAUX.map((n) => (
+        <i key={n} className={n <= d ? 'on' : ''} />
+      ))}
+    </span>
   );
 }

@@ -3,7 +3,7 @@ import type { Settings, Stats } from '../lib/storage';
 import { ttsSupported } from '../lib/voice';
 import type { Theme } from '../types';
 import type { RoundConfig } from '../App';
-import { accent, Icon, Progress } from './common';
+import { accent, Icon, LevelPicker, Progress } from './common';
 
 interface Props {
   themes: Theme[];
@@ -11,13 +11,14 @@ interface Props {
   stats: Stats;
   settings: Settings;
   mistakes: Entry[];
+  setSettings: (patch: Partial<Settings>) => void;
   onOpenTheme: (id: string) => void;
   onStart: (config: RoundConfig) => void;
   onToggleVoice: () => void;
   onOpenSettings: () => void;
 }
 
-export function Home({ themes, all, stats, settings, mistakes, onOpenTheme, onStart, onToggleVoice, onOpenSettings }: Props) {
+export function Home({ themes, all, stats, settings, mistakes, setSettings, onOpenTheme, onStart, onToggleVoice, onOpenSettings }: Props) {
   const maitrisees = all.filter((e) => stats[e.id]?.last).length;
   const vues = all.filter((e) => stats[e.id]).length;
 
@@ -51,6 +52,7 @@ export function Home({ themes, all, stats, settings, mistakes, onOpenTheme, onSt
           {all.length} questions dans {themes.length} thèmes.{' '}
           {vues > 0 ? `${maitrisees} maîtrisées sur ${vues} déjà vues.` : 'Choisissez un thème ou lancez une partie rapide.'}
         </p>
+        <LevelPicker value={settings.level} onChange={(level) => setSettings({ level })} />
         <div className="hero-actions">
           <button className="btn primary big" onClick={() => onStart({ title: 'Partie rapide', color: '#7c5cff', pool: all })}>
             <Icon name="play" size={18} />
@@ -58,7 +60,7 @@ export function Home({ themes, all, stats, settings, mistakes, onOpenTheme, onSt
             <small>{settings.roundSize} questions, tous thèmes</small>
           </button>
           {mistakes.length > 0 && (
-            <button className="btn ghost big" onClick={() => onStart({ title: 'Mes erreurs', color: '#f43f5e', pool: mistakes })}>
+            <button className="btn ghost big" onClick={() => onStart({ title: 'Mes erreurs', color: '#f43f5e', pool: mistakes, tousNiveaux: true })}>
               <Icon name="replay" size={18} />
               Revoir mes erreurs
               <small>{mistakes.length} à retravailler</small>
