@@ -1,7 +1,7 @@
 # Smart — culture générale
 
 Application de quiz de culture générale (QCM à 4 réponses), publiée sur
-https://www.smart.scoremind.fr (accès sur invitation). Elle remplace Brillant, l'ancienne
+https://www.smart.scoremind.fr (site public). Elle remplace Brillant, l'ancienne
 application d'analyse d'échecs, supprimée.
 
 - **6 thèmes, 26 sous-thèmes, plus de 2 600 questions**, chacune avec une explication.
@@ -38,6 +38,5 @@ question en double.
     bash scripts/deploy.sh
 
 Le script lance les tests, construit `dist/` et le copie dans `/srv/brillant` sur le serveur
-(alias SSH `vps-solfege`). Caddy sert ce dossier ; sa configuration (bloc `www.smart`, lien
-d'invitation `BRILLANT_CODE`) se trouve dans `deploiement/Caddyfile` du projet analyse-solfege,
-qui n'a pas à être modifié.
+(alias SSH `vps-solfege`). Caddy sert ce dossier ; sa configuration (bloc `www.smart`) se trouve
+dans `deploiement/Caddyfile` du projet analyse-solfege, qu'une publication ne modifie pas.

@@ -28,9 +28,8 @@ tar -C "$SOURCE" -cf - . | ssh "$HOTE" "set -e
   rm -rf $CIBLE.nouveau"
 
 echo "Publié : $URL"
-# Accès sur invitation : sans le cookie du lien, le site répond 401, ce qui prouve qu'il est en ligne.
 code=$(curl -sS -o /dev/null -w "%{http_code}" "$URL/" || true)
 case "$code" in
-  401|200) echo "Le site répond (HTTP $code)." ;;
+  200) echo "Le site répond (HTTP $code)." ;;
   *) echo "Réponse inattendue : HTTP $code" ;;
 esac
