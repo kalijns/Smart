@@ -3,7 +3,7 @@
 Application de quiz de culture générale (QCM à 4 réponses), publiée sur
 https://www.smart.scoremind.fr (site public).
 
-- **6 thèmes, 26 sous-thèmes, plus de 2 600 questions**, chacune avec une explication.
+- **6 thèmes, 26 sous-thèmes, plus de 2 700 questions**, chacune avec une explication.
 - **5 niveaux de difficulté** : au moins 20 questions par niveau dans chaque sous-thème.
   On choisit un niveau de 1 à 5, ou le mode « progressif », qui commence facile et finit difficile.
 - **Mode vocal** : questions, réponses et corrections lues à voix haute ; réponse au micro
