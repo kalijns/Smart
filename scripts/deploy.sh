@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Publie Smart sur https://www.smart.scoremind.fr : teste, construit dist/, puis le copie dans
 # /srv/brillant sur le serveur, où Caddy (projet analyse-solfege) le sert tel quel.
+# « brillant » est l'ancien nom du projet : le dossier du serveur le garde, car le renommer obligerait
+# à modifier le docker-compose d'analyse-solfege et à recréer son conteneur Caddy.
 #   bash scripts/deploy.sh
 # Prérequis : l'alias SSH « vps-solfege » dans ~/.ssh/config.
 #
